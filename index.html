@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Card Product Gallery</title>
+  <style>
+    /* -------- Base Styles -------- */
+    :root {
+      --bg-color: #f0f0f0;
+      --text-color: #333;
+      --card-bg: #fff;
+      --card-shadow: rgba(0,0,0,0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #121212;
+      --text-color: #f0f0f0;
+      --card-bg: #1e1e1e;
+      --card-shadow: rgba(255,255,255,0.1);
+    }
+
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    h1 {
+      margin-bottom: 2rem;
+    }
+
+    /* -------- Theme Toggle -------- */
+    .theme-toggle {
+      cursor: pointer;
+      margin-bottom: 2rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      box-shadow: 0 2px 6px var(--card-shadow);
+      border-radius: 5px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* -------- Gallery Layout -------- */
+    .gallery {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* -------- Cards -------- */
+    .card {
+      background-color: var(--card-bg);
+      width: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px var(--card-shadow);
+      cursor: pointer;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: fadeInUp 0.6s forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Stagger animation delay for cards */
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+
+    .card img {
+      width: 100%;
+      display: block;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem 0;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* -------- Hover Effect -------- */
+    .card:hover {
+        background: linear-gradient(135deg, #f6d365, #fda085);
+    }
+
+    /* -------- Fade-in Animation -------- */
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <h1>Product Gallery</h1>
+  <button class="theme-toggle">Toggle Theme</button>
+
+  <div class="gallery">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1673283385294-532948b96501?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cHJvZHVjdCUyMGdhbGxlcnl8ZW58MHx8MHx8fDA%3D" alt="Product 1">
+      <div class="card-content">
+        <h3>Product 1</h3>
+        <p>High-quality product for your needs.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1698612059750-3f3aa0892f3e?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cHJvZHVjdCUyMGdhbGxlcnl8ZW58MHx8MHx8fDA%3D" alt="Product 2">
+      <div class="card-content">
+        <h3>Product 2</h3>
+        <p>Stylish and durable, perfect choice.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1615589484252-c70def71bb4f?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fHByb2R1Y3QlMjBnYWxsZXJ5fGVufDB8fDB8fHww" alt="Product 3">
+      <div class="card-content">
+        <h3>Product 3</h3>
+        <p>Top-rated product with excellent features.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -------- Theme Toggle Script --------
+    const toggleButton = document.querySelector('.theme-toggle');
+    const body = document.body;
+
+    toggleButton.addEventListener('click', () => {
+      const currentTheme = body.getAttribute('data-theme');
+      body.setAttribute('data-theme', currentTheme === 'light' ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>
